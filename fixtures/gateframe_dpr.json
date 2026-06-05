@@ -1,0 +1,9 @@
+{ "format": "GateFrame Decision Provenance Record",
+  "agent_id": "underwriting-agent", "agent_version": "v0.4.0", "action_type": "credit_decline",
+  "regulatory_context": { "framework": "ECOA", "policy_version": "regB-1002.9", "evidence_format": "CFPB_C1", "env": "production" },
+  "authorized_by": "gc-office:approval-policy-7", "operator_id": "lender-co",
+  "timestamp_utc": "2026-06-04T18:22:11Z",
+  "record_hash": "921b094a996bded8bcd5b90f1c7949dd13922853f6a8486e7ba85a16b2fc2e50",
+  "prev_hash": "3c7a1e9f5b2d8b8d3a7c2f1e9c644e7945687",
+  "signature": "ce2501e989f573fa71f6f10de89d1ebccc2b558167cff32d9ef349f8d998eca7",
+  "public_key_ed25519": "a8a1865c1ce1f0e8cea007ebe9a2eab2a32f43e4337b1b3a5f223bc5aac31153" }

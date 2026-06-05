@@ -1,0 +1,5 @@
+{ "format": "AWS CloudTrail event",
+  "eventVersion": "1.09", "eventTime": "2026-06-04T18:22:11Z", "eventName": "InvokeModel",
+  "userIdentity": { "type": "IAMUser", "arn": "arn:aws:iam::739:user/svc-underwriting", "principalId": "AIDA..." },
+  "requestParameters": { "modelId": "anthropic.claude-3-sonnet-20240229" },
+  "logFileValidation": "enabled", "digestSignature": "MEUCIQ...aws-managed" }

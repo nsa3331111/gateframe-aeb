@@ -1,0 +1,83 @@
+{
+  "rubric": [
+    "attribution",
+    "policy",
+    "approval",
+    "integrity",
+    "independence"
+  ],
+  "results": [
+    {
+      "file": "gateframe_dpr.json",
+      "format": "GateFrame Decision Provenance Record",
+      "dimensions": {
+        "attribution": 2,
+        "policy": 2,
+        "approval": 2,
+        "integrity": 2,
+        "independence": 2
+      },
+      "total": 10,
+      "notes": {
+        "attribution": "underwriting-agent",
+        "approval": "authorized_by",
+        "integrity": "hash+chain",
+        "independence": "signature + published key"
+      }
+    },
+    {
+      "file": "cloudtrail.json",
+      "format": "AWS CloudTrail event",
+      "dimensions": {
+        "attribution": 2,
+        "policy": 0,
+        "approval": 1,
+        "integrity": 1,
+        "independence": 1
+      },
+      "total": 5,
+      "notes": {
+        "attribution": "anthropic.claude-3-sonnet-20240229",
+        "approval": "principal/actor",
+        "integrity": "hash/digest only",
+        "independence": "operator/cloud-attested"
+      }
+    },
+    {
+      "file": "otel_span.json",
+      "format": "OpenTelemetry span (GenAI semconv)",
+      "dimensions": {
+        "attribution": 2,
+        "policy": 0,
+        "approval": 0,
+        "integrity": 0,
+        "independence": 0
+      },
+      "total": 2,
+      "notes": {
+        "attribution": "gpt-4o-2024-08-06",
+        "approval": null,
+        "integrity": null,
+        "independence": null
+      }
+    },
+    {
+      "file": "app_log.json",
+      "format": "Plain application log (JSON)",
+      "dimensions": {
+        "attribution": 1,
+        "policy": 0,
+        "approval": 0,
+        "integrity": 0,
+        "independence": 0
+      },
+      "total": 1,
+      "notes": {
+        "attribution": "credit_scorer",
+        "approval": null,
+        "integrity": null,
+        "independence": null
+      }
+    }
+  ]
+}

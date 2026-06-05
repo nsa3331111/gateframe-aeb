@@ -1,0 +1,5 @@
+{ "format": "OpenTelemetry span (GenAI semconv)",
+  "name": "chat.completions", "trace_id": "7b3a9c1e4f", "span_id": "a2d8",
+  "start_time": "2026-06-04T18:22:11Z", "end_time": "2026-06-04T18:22:11.2Z",
+  "attributes": { "gen_ai.system": "openai", "gen_ai.request.model": "gpt-4o-2024-08-06",
+    "gen_ai.operation.name": "chat", "gen_ai.usage.input_tokens": 1204 } }

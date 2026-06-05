@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEB — The AI-Decision Evidence Benchmark · GateFrame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b10;--panel:#0d141c;--panel2:#111b25;--line:rgba(0,210,180,.14);--line2:rgba(255,255,255,.06);
+--tx:#e7eef2;--ts:#8aa0ac;--tm:#5d7280;--teal:#00d2b4;--tealdk:#0a4f47;--warn:#e0a64d;--bad:#d96b6b;
+--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6;
+background-image:radial-gradient(circle at 80% -10%,rgba(0,210,180,.06),transparent 45%),linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+background-size:auto,42px 42px,42px 42px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header{padding:22px 0;border-bottom:1px solid var(--line2);position:sticky;top:0;background:rgba(7,11,16,.82);backdrop-filter:blur(10px);z-index:9}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;letter-spacing:.04em}
+.mark{width:22px;height:22px;border:2px solid var(--teal);border-radius:4px;position:relative}
+.mark::after{content:"";position:absolute;inset:4px 4px auto 4px;height:2px;background:var(--teal)}
+.tag{font-family:var(--mono);font-size:11px;color:var(--teal);border:1px solid var(--line);padding:3px 9px;border-radius:4px}
+.hero{padding:74px 0 40px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:16ch}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{color:var(--ts);font-size:1.12rem;max-width:60ch;margin-top:22px}
+.q{margin-top:26px;padding:18px 22px;border-left:2px solid var(--teal);background:linear-gradient(90deg,rgba(0,210,180,.06),transparent);font-family:var(--mono);font-size:.96rem;color:var(--tx)}
+section{padding:46px 0;border-top:1px solid var(--line2)}
+h2{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tm);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:8px;height:8px;background:var(--teal);border-radius:1px}
+.lb{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.86rem}
+.lb th{text-align:center;color:var(--tm);font-weight:500;padding:10px 6px;border-bottom:1px solid var(--line);font-size:.74rem;letter-spacing:.04em}
+.lb th.l,.lb td.l{text-align:left}
+.lb td{padding:13px 6px;text-align:center;border-bottom:1px solid var(--line2);color:var(--ts)}
+.lb tr.gf td{background:rgba(0,210,180,.05)}
+.lb tr.gf td.l{color:var(--teal);font-weight:600}
+.s2{color:var(--teal);font-weight:600}.s1{color:var(--warn)}.s0{color:var(--bad);opacity:.7}
+.tot{font-weight:600;color:var(--tx)}.tot .b{display:inline-block;min-width:54px}
+.bartrack{height:5px;background:rgba(255,255,255,.06);border-radius:3px;margin-top:7px;overflow:hidden}
+.barfill{height:100%;background:var(--teal)}
+.note{font-size:.82rem;color:var(--tm);font-family:var(--mono);margin-top:16px}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.dim{background:var(--panel);padding:18px 16px}
+.dim .n{font-family:var(--mono);font-size:.7rem;color:var(--teal);letter-spacing:.06em}
+.dim .t{font-weight:600;margin:6px 0 5px;font-size:.98rem}
+.dim .d{font-size:.84rem;color:var(--ts)}
+.dim.key{outline:1px solid var(--line)}
+.finding{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px 28px}
+.finding b{color:var(--teal)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:22px}
+.card h3{font-family:var(--mono);font-size:.92rem;color:var(--tx);margin-bottom:8px}
+.card p{font-size:.88rem;color:var(--ts)}
+code,pre{font-family:var(--mono)}
+pre{background:#05080b;border:1px solid var(--line2);border-radius:7px;padding:16px 18px;font-size:.82rem;color:var(--ts);overflow:auto;margin-top:8px}
+pre .c{color:var(--tm)}.kw{color:var(--teal)}
+.cta{margin-top:14px;background:linear-gradient(135deg,rgba(0,210,180,.1),rgba(10,79,71,.16));border:1px solid var(--line);border-radius:10px;padding:34px 30px;text-align:center}
+.cta h3{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.cta p{color:var(--ts);max-width:54ch;margin:12px auto 22px}
+.btn{display:inline-block;font-family:var(--mono);font-size:.9rem;font-weight:500;background:var(--teal);color:#04110e;padding:13px 26px;border-radius:6px;text-decoration:none;letter-spacing:.02em}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--line);margin-left:8px}
+footer{padding:38px 0 56px;border-top:1px solid var(--line2);color:var(--tm);font-family:var(--mono);font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}.lb{font-size:.72rem}.hide{display:none}}
+</style></head><body>
+<header><div class="wrap bar">
+<div class="brand"><span class="mark"></span>GATEFRAME</div>
+<span class="tag">AEB · v1.0 · Apache-2.0</span>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<div class="kicker">The AI-Decision Evidence Benchmark</div>
+<h1>Your AI logs <em>something</em>. Could it survive an examiner?</h1>
+<p class="lede">AEB is an open, format-neutral benchmark that scores any AI decision record against the five questions a regulator, an enterprise security review, or opposing counsel actually asks. It is run, deterministic, and the scorer is open — because an evidence benchmark you have to trust us about would fail its own hardest test.</p>
+<div class="q">"If someone demanded proof of what your AI decided, and would not accept &lsquo;the model said so&rsquo; — what could you hand them?"</div>
+</div>
+
+<section>
+<h2>The leaderboard</h2>
+<table class="lb">
+<thead><tr><th class="l">Decision-record format</th><th>Attribution</th><th class="hide">Policy</th><th class="hide">Approval</th><th class="hide">Integrity</th><th>Independence</th><th>Score</th></tr></thead>
+<tbody>
+<tr class="gf"><td class="l">GateFrame Decision Provenance Record</td><td class="s2">2</td><td class="s2 hide">2</td><td class="s2 hide">2</td><td class="s2 hide">2</td><td class="s2">2</td><td class="tot"><span class="b">10/10</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div></td></tr>
+<tr><td class="l">AWS CloudTrail event</td><td class="s2">2</td><td class="s0 hide">0</td><td class="s1 hide">1</td><td class="s1 hide">1</td><td class="s1">1</td><td class="tot"><span class="b">5/10</span><div class="bartrack"><div class="barfill" style="width:50%;background:var(--warn)"></div></div></td></tr>
+<tr><td class="l">OpenTelemetry span (GenAI semconv)</td><td class="s2">2</td><td class="s0 hide">0</td><td class="s0 hide">0</td><td class="s0 hide">0</td><td class="s0">0</td><td class="tot"><span class="b">2/10</span><div class="bartrack"><div class="barfill" style="width:20%;background:var(--bad)"></div></div></td></tr>
+<tr><td class="l">Plain application log (JSON)</td><td class="s1">1</td><td class="s0 hide">0</td><td class="s0 hide">0</td><td class="s0 hide">0</td><td class="s0">0</td><td class="tot"><span class="b">1/10</span><div class="bartrack"><div class="barfill" style="width:10%;background:var(--bad)"></div></div></td></tr>
+</tbody></table>
+<p class="note">// Every operator-controlled format fails dimension 5. CloudTrail scores best among them — it has genuine cryptographic log-file validation — but that integrity is attested by the cloud provider and the very account under audit. It cannot answer "verify without trusting the operator." That is the dimension an adversarial examination turns on.</p>
+</section>
+
+<section>
+<h2>What it measures</h2>
+<div class="dims">
+<div class="dim"><div class="n">01</div><div class="t">Attribution</div><div class="d">Which model/agent version decided — pinned, not inferred?</div></div>
+<div class="dim"><div class="n">02</div><div class="t">Policy enforcement</div><div class="d">What policy or scope applied, captured with the decision?</div></div>
+<div class="dim"><div class="n">03</div><div class="t">Approval</div><div class="d">Who or what approved it — is that in the record?</div></div>
+<div class="dim"><div class="n">04</div><div class="t">Integrity</div><div class="d">Can you prove the record wasn&rsquo;t altered afterward?</div></div>
+<div class="dim key"><div class="n">05 · THE GAP</div><div class="t">Independent verifiability</div><div class="d">Can a third party verify all of the above <b>without trusting the operator?</b></div></div>
+</div>
+<p class="note">// 0 = absent · 1 = present but operator-controlled / partial · 2 = present and independently verifiable. The rubric is format-neutral: any record that meets all five scores 10. GateFrame is not privileged by the rubric — it is built to it.</p>
+</section>
+
+<section>
+<h2>Score your own logs</h2>
+<div class="cols">
+<div class="card"><h3>Run it yourself</h3><p>The harness, the rubric, and the deterministic scorer are open. Point it at your real decision logs and read exactly why each dimension scored what it did.</p>
+<pre><span class="c"># scores the reference formats</span>
+python benchmark.py
+
+<span class="c"># scores YOUR decision log</span>
+python benchmark.py <span class="kw">--file</span> your_log.json</pre></div>
+<div class="card"><h3>Why open?</h3><p>An evidence benchmark you had to take on faith would fail dimension 5 itself. Every score here is reproducible from the published scorer. Disagree with a number — read the code and tell us where it&rsquo;s wrong. That is the standard we hold our own records to.</p></div>
+</div>
+</section>
+
+<section>
+<h2>The finding</h2>
+<div class="finding"><p>Across every operator-held logging approach in common use, the record can establish <i>what</i> happened to a degree — but not in a form a third party can verify without trusting the party being examined. <b>Independent verifiability is the dimension that decides an adversarial review, and it is the one no operator-controlled log satisfies.</b> A Decision Provenance Record closes it: a signature any examiner checks against a published key, with no involvement from the operator and none from GateFrame.</p></div>
+</section>
+
+<section>
+<div class="cta">
+<h3>See your real number.</h3>
+<p>We&rsquo;ll run AEB against a sample of your production AI-decision logs and walk you through exactly where the evidence gap is — and what closing dimension 5 takes. A focused pilot, not a sales call.</p>
+<a class="btn" href="mailto:shankar@gateframe.io?subject=AEB%20pilot%20%E2%80%94%20score%20our%20decision%20logs">Request a benchmark pilot</a>
+<a class="btn ghost" href="https://api.gateframe.io/agentseal/health">View a live signed record</a>
+</div>
+</section>
+</div>
+
+<footer class="wrap">
+<span>GATEFRAME · AEB v1.0 · Apache-2.0</span>
+<span>Open rubric · deterministic scorer · reproducible scores</span>
+</footer>
+</body></html>

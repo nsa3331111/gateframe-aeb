@@ -1,0 +1,4 @@
+{ "format": "Plain application log (JSON)",
+  "timestamp": "2026-06-04T18:22:11Z", "level": "INFO",
+  "message": "credit decision rendered", "applicant_id": "cust_88213",
+  "decision": "declined", "model": "credit_scorer", "score": 0.41 }
